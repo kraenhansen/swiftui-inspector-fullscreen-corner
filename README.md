@@ -1,6 +1,6 @@
 # SwiftUI inspector: rounded corner below the toolbar in full screen
 
-A minimal sample of a drawing problem with SwiftUI's `.inspector` on macOS 26.
+A minimal sample of a drawing problem with SwiftUI's `.inspector` on macOS 26. Reported to Apple as FB25758153.
 
 In a full-screen window, the inspector's panel starts below the toolbar strip, with a rounded top-trailing corner, a light rim and a separator line above it. There is no rounded window corner at that position in full screen, so the corner looks detached.
 
@@ -33,12 +33,17 @@ The inspector looks as it does in a normal window: its panel continues to the to
 
 ## Tried, without effect on the corner
 
-These were tried in a larger app with the same structure, not in this sample.
+The first was tried in a copy of this sample, the others in a larger app with the same structure.
 
+- Wrapping the split view in a `VStack` and attaching `.inspector` to the stack.
 - Attaching `.inspector` to the detail column instead of the split view.
 - `toolbarBackgroundVisibility(.hidden, for: .windowToolbar)`.
 - `scrollEdgeEffectHidden(true, for: .top)` on the inspector's content.
 - `windowToolbarFullScreenVisibility(.onHover)` removes the strip and the line, but the rounded corner and the rim remain.
+
+## Workaround
+
+Skip `.inspector` and place a plain view beside the split view: `HStack(spacing: 0) { NavigationSplitView { … }; Divider(); panel }`. The panel then sits under the toolbar in both a normal window and full screen, with square corners, and it loses the system inspector's look.
 
 ## Environment
 
